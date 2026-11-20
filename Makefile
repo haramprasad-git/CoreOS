@@ -10,8 +10,11 @@ build/boot.o: src/boot.asm
 	mkdir -p build
 	nasm -f elf64 -o build/boot.o src/boot.asm
 
-build/kernel.bin: build/header.o build/boot.o src/linker.ld
-	ld -n -o build/kernel.bin -T src/linker.ld build/header.o build/boot.o
+build/display.o: src/C/display.c
+	gcc -o build/display.o -fno-stack-protector -c src/C/display.c 
+
+build/kernel.bin: build/header.o build/boot.o src/linker.ld build/display.o
+	ld -n -o build/kernel.bin -T src/linker.ld build/header.o build/boot.o build/display.o
 
 build/coreos.iso: build/kernel.bin src/grub.cfg
 	mkdir -p build/isodir/boot/grub

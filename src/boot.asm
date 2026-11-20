@@ -77,7 +77,17 @@ start:
 
     jmp   gdt64.code:long_mode_start
 
+section .data
+msg db "Hello world!", 0x00
+
 section .text
 bits 64
 long_mode_start:
+    extern print
+
+    mov rdi, msg
+    sub rsp, 8
+    call print
+    add rsp, 8
+
     hlt
