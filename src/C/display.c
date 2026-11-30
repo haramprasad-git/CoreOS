@@ -1,8 +1,4 @@
 #include "display.h"
-extern void print(const char*);
-extern void putchar(char);
-extern void print_dec(__UINT64_TYPE__);
-extern void print_hex(__UINT64_TYPE__);
 
 unsigned int curser = 2240;
 

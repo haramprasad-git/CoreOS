@@ -84,17 +84,8 @@ msg db "Hello world!", 0x00
 section .text
 bits 64
 long_mode_start:
-    extern print
-    extern print_dec
+    extern kernel_main
 
-    mov rdi, msg
     sub rsp, 8
-    call print
-    add rsp, 8
-
-    mov rdi, 13
-    sub rsp, 8
-    call print_dec
-    add rsp, 8
-
-    hlt
+    call kernel_main
+    add rsp,8
