@@ -77,15 +77,15 @@ start:
 
     jmp   gdt64.code:long_mode_start
 
-section .data
-msg db "Hello world!", 0x00
-
+section .bss
+align 16
+stack_bottom resb 8192 ; 8 KB stack starting address
+stack_top:
 
 section .text
 bits 64
 long_mode_start:
-    extern kernel_main
+    mov rsp, stack_top ; stack initialisation
 
-    sub rsp, 8
+    extern kernel_main
     call kernel_main
-    add rsp,8
